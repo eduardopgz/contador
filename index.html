@@ -1,0 +1,66 @@
+  <!DOCTYPE html>
+  <html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Regressivo</title>
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="linha-contador">
+        <span id="status"></span>
+        <span class="contador" id="contador"></span>
+      </div>
+      <div class="perda" id="perda"></div>
+    </div>
+    <script>
+      // Troca imagem de fundo para celular.jpeg em telas pequenas
+      function updateBackground() {
+        if(window.innerWidth <= 600) {
+          document.body.classList.add('celular-bg');
+        } else {
+          document.body.classList.remove('celular-bg');
+        }
+      }
+      window.addEventListener('resize', updateBackground);
+      window.addEventListener('DOMContentLoaded', updateBackground);
+
+      // Data alvo: 28/03/2026 às 18h
+      const targetDate = new Date('2026-03-28T18:00:00');
+      // Valor total da festa
+      const valorTotal = 350000;
+      // Festa dura 8h = 480 minutos
+      const valorPorMinuto = valorTotal / 480;
+
+      function atualizarContador() {
+        const agora = new Date();
+        let diff = targetDate - agora;
+        let negativo = false;
+        if (diff < 0) {
+          diff = Math.abs(diff);
+          negativo = true;
+        }
+        const horas = Math.floor(diff / (1000 * 60 * 60));
+        const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+        const sinal = negativo ? '-' : '';
+        document.getElementById('contador').textContent = `${sinal}${horas.toString().padStart(2,'0')}:${minutos.toString().padStart(2,'0')}:${segundos.toString().padStart(2,'0')}`;
+        // Texto de status
+        if (!negativo) {
+          document.getElementById('status').textContent = 'Tempo faltando para festa:';
+        } else {
+          document.getElementById('status').textContent = 'Tempo de atraso:';
+        }
+        const minutosTotais = Math.floor(diff / (1000 * 60));
+        let valorPerdido = 0;
+        if (negativo && valorTotal > 0) {
+          valorPerdido = minutosTotais * valorPorMinuto;
+        }
+        document.getElementById('perda').textContent = `Valor perdido: R$ ${valorPerdido.toFixed(2)} (R$ ${valorPorMinuto.toFixed(2)}/min)`;
+      }
+      atualizarContador();
+      setInterval(atualizarContador, 1000);
+    </script>
+  </body>
+  </html>

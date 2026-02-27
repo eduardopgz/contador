@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-width: 100vw;
+  background: url('WhatsApp Image 2026-02-27 at 15.35.15.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-shadow: 2px 2px 8px #000;
+}
+body.celular-bg {
+  background: url('celular.jpeg') no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+.container {
+  background: rgba(0,0,0,0.5);
+  border-radius: 16px;
+  padding: 32px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 95vw;
+  max-width: 700px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 8vh;
+}
+/* Padronização dos textos */
+.contador {
+  font-size: 2em;
+  margin-bottom: 16px;
+  transition: color 0.3s;
+  word-break: break-all;
+  min-width: 350px;
+  text-align: center;
+}
+.perda {
+  font-size: 2em;
+  margin-top: 16px;
+  text-align: center;
+  word-break: break-all;
+}
+.linha-contador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#status {
+  font-size: 2em;
+}
+@media (max-width: 600px) {
+  .container {
+    padding: 16px 8px;
+    margin-top: 2vh;
+    max-width: 98vw;
+  }
+  .contador {
+    font-size: 1.2em;
+  }
+  #status {
+    font-size: 1.2em;
+  }
+  .perda {
+    font-size: 1.2em;
+  }
+}
